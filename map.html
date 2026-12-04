@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Location Picker Map</title>
+  
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com" />
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 700px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      color: #333;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    button {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1d4ed8;
+    }
+    button:disabled {
+      background-color: #93c5fd;
+      cursor: not-allowed;
+    }
+    #map {
+      height: 400px;
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      z-index: 1;
+    }
+    .output-box {
+      margin-top: 16px;
+      padding: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .output-box p {
+      margin: 6px 0;
+    }
+    .label {
+      font-weight: 600;
+      color: #475569;
+    }
+    .error {
+      color: #dc2626;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Select a Location</h2>
+  <p>Click anywhere on the map, drag the pin, or use your current GPS location.</p>
+
+  <div class="controls">
+    <button id="locate-btn" type="button">📍 Use My Current Location</button>
+  </div>
+
+  <!-- Map Container -->
+  <div id="map"></div>
+
+  <div id="status-msg" class="error"></div>
+
+  <!-- Form / Output Display -->
+  <div class="output-box">
+    <p><span class="label">Latitude:</span> <span id="lat-display">6.5392</span></p>
+    <p><span class="label">Longitude:</span> <span id="lng-display">3.3842</span></p>
+    <p><span class="label">Address:</span> <span id="address-display">Move pin or click map to fetch address...</span></p>
+    
+    <!-- Hidden inputs if submitting inside an HTML <form> -->
+    <input type="hidden" id="lat-input" name="latitude" value="6.5392" />
+    <input type="hidden" id="lng-input" name="longitude" value="3.3842" />
+    <input type="hidden" id="address-input" name="address" value="" />
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com"></script>
+
+  <script>
+    // Default starting coordinates (e.g., Lagos)
+    const defaultLat = 6.5392;
+    const defaultLng = 3.3842;
+
+    // Initialize map
+    const map = L.map('map').setView([defaultLat, defaultLng], 13);
+
+    // Load OpenStreetMap tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Add draggable marker
+    const marker = L.marker([defaultLat, defaultLng], { draggable: true }).addTo(map);
+
+    // UI Elements
+    const latDisplay = document.getElementById('lat-display');
+    const lngDisplay = document.getElementById('lng-display');
+    const addressDisplay = document.getElementById('address-display');
+    const latInput = document.getElementById('lat-input');
+    const lngInput = document.getElementById('lng-input');
+    const addressInput = document.getElementById('address-input');
+    const locateBtn = document.getElementById('locate-btn');
+    const statusMsg = document.getElementById('status-msg');
+
+    // Update coordinates & fetch address via OpenStreetMap Nominatim (Reverse Geocoding)
+    async function updateLocation(lat, lng, panMap = false) {
+      const formattedLat = lat.toFixed(6);
+      const formattedLng = lng.toFixed(6);
+
+      latDisplay.textContent = formattedLat;
+      lngDisplay.textContent = formattedLng;
+      latInput.value = formattedLat;
+      lngInput.value = formattedLng;
+      addressDisplay.textContent = "Fetching address...";
+      statusMsg.textContent = "";
+
+      marker.setLatLng([lat, lng]);
+      if (panMap) {
+        map.setView([lat, lng], 16);
+      }
+
+      try {
+        const response = await fetch(
+          `https://openstreetmap.org{lat}&lon=${lng}`
+        );
+        const data = await response.json();
+        const address = data.display_name || "Address not found";
+        addressDisplay.textContent = address;
+        addressInput.value = address;
+      } catch (error) {
+        addressDisplay.textContent = "Unable to retrieve address.";
+      }
+    }
+
+    // Event 1: Click anywhere on the map
+    map.on('click', (e) => {
+      updateLocation(e.latlng.lat, e.latlng.lng);
+    });
+
+    // Event 2: Drag and drop the marker
+    marker.on('dragend', () => {
+      const pos = marker.getLatLng();
+      updateLocation(pos.lat, pos.lng);
+    });
+
+    // Event 3: "Use My Current Location" button
+    locateBtn.addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        statusMsg.textContent = "Geolocation is not supported by your browser.";
+        return;
+      }
+
+      locateBtn.disabled = true;
+      locateBtn.textContent = "Locating...";
+      statusMsg.textContent = "";
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const { latitude, longitude } = position.coords;
+          updateLocation(latitude, longitude, true);
+          locateBtn.disabled = false;
+          locateBtn.textContent = "📍 Use My Current Location";
+        },
+        (error) => {
+          locateBtn.disabled = false;
+          locateBtn.textContent = "📍 Use My Current Location";
+          switch (error.code) {
+            case error.PERMISSION_DENIED:
+              statusMsg.textContent = "Location permission denied. Please allow access in your browser.";
+              break;
+            case error.POSITION_UNAVAILABLE:
+              statusMsg.textContent = "Location information is unavailable.";
+              break;
+            case error.TIMEOUT:
+              statusMsg.textContent = "The request to get your location timed out.";
+              break;
+            default:
+              statusMsg.textContent = "An unknown error occurred.";
+          }
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    });
+
+    // Fetch initial address on load
+    updateLocation(defaultLat, defaultLng);
+  </script>
+
+</body>
+</html>
