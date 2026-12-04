@@ -1612,3 +1612,1270 @@
                 Full Container Load (FCL) and Less-than-Container Load (LCL) maritime routes across 150+ international ports.
               </p>
             </div>
+<button onclick="openPrefilledRequest('Ocean Container Freight')" class="btn btn-navy btn-sm" style="width: 100%;">
+              Request Quote / Book &rarr;
+            </button>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="card service-card">
+            <div>
+              <div class="service-icon">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+              </div>
+              <h3 style="font-size: 1.08rem; font-weight: 800; color: var(--navy-900); margin-bottom: 0.5rem;">Air Express Cargo</h3>
+              <p style="font-size: 0.85rem; color: var(--slate-600); margin-bottom: 1.25rem;">
+                Priority global airlift with next-flight-out dispatch for urgent industrial equipment, retail, and electronics.
+              </p>
+            </div>
+            <button onclick="openPrefilledRequest('Air Express Cargo')" class="btn btn-navy btn-sm" style="width: 100%;">
+              Request Quote / Book &rarr;
+            </button>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="card service-card">
+            <div>
+              <div class="service-icon">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
+              <h3 style="font-size: 1.08rem; font-weight: 800; color: var(--navy-900); margin-bottom: 0.5rem;">Last-Mile &amp; Port Clearance</h3>
+              <p style="font-size: 0.85rem; color: var(--slate-600); margin-bottom: 1.25rem;">
+                End-to-end customs brokerage, port terminal release, and GPS-tracked inland haulage to your warehouse.
+              </p>
+            </div>
+            <button onclick="openPrefilledRequest('Last-Mile & Port Clearance')" class="btn btn-navy btn-sm" style="width: 100%;">
+              Request Quote / Book &rarr;
+            </button>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="card service-card">
+            <div>
+              <div class="service-icon">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-7.5-4.5l15-9m0 9l-15-9"/></svg>
+              </div>
+              <h3 style="font-size: 1.08rem; font-weight: 800; color: var(--navy-900); margin-bottom: 0.5rem;">Cold-Chain Logistics</h3>
+              <p style="font-size: 0.85rem; color: var(--slate-600); margin-bottom: 1.25rem;">
+                Temperature-controlled reefer containers and validated pharma air vaults with continuous thermal telemetry.
+              </p>
+            </div>
+            <button onclick="openPrefilledRequest('Cold-Chain Logistics')" class="btn btn-navy btn-sm" style="width: 100%;">
+              Request Quote / Book &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Global Network & Automated Customer Communication Banner -->
+        <div class="network-banner">
+          <div>
+            <span style="display: inline-block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber-400); margin-bottom: 0.5rem;">
+              Automated Omnichannel Customer Updates
+            </span>
+            <h3 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.65rem;">
+              Real-Time Status Alerts Across All 7 Customer Channels
+            </h3>
+            <p style="font-size: 0.88rem; color: var(--slate-300);">
+              Whenever Great Hayden updates a job—from <strong>Client Request</strong> and <strong>Assigned Staff</strong> to <strong>Delivered</strong>—automated notifications are dispatched via Email, WhatsApp, LinkedIn, Instagram, Facebook, TikTok, and X (Twitter).
+            </p>
+          </div>
+          <div>
+            <div class="channel-chip-list" id="public-channels-strip"></div>
+            <div style="margin-top: 1rem;">
+              <button onclick="switchTab('staff')" class="btn btn-primary btn-sm">
+                Configure &amp; Test Omnichannel Alerts &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 2: INTEGRATED CLIENT SERVICE PORTAL
+         ===================================================================== -->
+    <section id="view-client" class="hidden container section-pad">
+      <div style="margin-bottom: 1.5rem;">
+        <span style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal-600);">Integrated Client Service Portal</span>
+        <h1 style="font-size: 1.75rem; font-weight: 800; color: var(--navy-900);">Service Requests, Enquiries &amp; 6-Stage Pipeline Tracking</h1>
+        <p style="font-size: 0.88rem; color: var(--slate-600);">Select any shipment below or submit a new shipping request (persisted in local browser storage).</p>
+      </div>
+
+      <!-- Shipment Selector Bar -->
+      <div class="shipment-pills" id="client-shipment-pills"></div>
+
+      <div class="portal-grid">
+        <!-- Left: 6-Stage Interactive Tracker -->
+        <div class="card" id="client-tracker-panel"></div>
+
+        <!-- Right: New Service Request / Enquiry Form -->
+        <div class="card" style="padding: 1.5rem;">
+          <div style="border-bottom: 1px solid var(--slate-200); padding-bottom: 0.9rem; margin-bottom: 1.1rem;">
+            <h2 style="font-size: 1.1rem; font-weight: 800; color: var(--navy-900);">New Service Request / Enquiry</h2>
+            <p style="font-size: 0.78rem; color: var(--slate-500);">Generates a live tracking ID and syncs directly to the Staff Operations Hub.</p>
+          </div>
+
+          <form id="new-request-form" onsubmit="handleCreateShipment(event)" style="display: flex; flex-direction: column; gap: 0.9rem;">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="req-name">Client / Company Name *</label>
+                <input id="req-name" type="text" required class="form-control" placeholder="e.g., Horizon Global Trade" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="req-email">Client Email *</label>
+                <input id="req-email" type="email" required class="form-control" placeholder="logistics@company.com" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="req-phone">Phone / WhatsApp Handle *</label>
+                <input id="req-phone" type="text" required class="form-control" placeholder="+234 801 234 5678" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="req-channel">Preferred Notification Channel *</label>
+                <select id="req-channel" class="form-control">
+                  <option value="WhatsApp">WhatsApp</option>
+                  <option value="Email">Email</option>
+                  <option value="LinkedIn">LinkedIn</option>
+                  <option value="Instagram">Instagram</option>
+                  <option value="Facebook">Facebook</option>
+                  <option value="TikTok">TikTok</option>
+                  <option value="X (Twitter)">X (Twitter)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="req-origin">Origin Port / City *</label>
+                <input id="req-origin" type="text" required class="form-control" placeholder="e.g., Apapa Port, Lagos" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="req-destination">Destination Port / City *</label>
+                <input id="req-destination" type="text" required class="form-control" placeholder="e.g., Antwerp, Belgium" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="req-service">Service Type *</label>
+              <select id="req-service" class="form-control">
+                <option value="Ocean Container Freight">Ocean Container Freight</option>
+                <option value="Air Express Cargo">Air Express Cargo</option>
+                <option value="Last-Mile & Port Clearance">Last-Mile &amp; Port Clearance</option>
+                <option value="Cold-Chain Logistics">Cold-Chain Logistics</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="req-cargo">Cargo Details &amp; Weight *</label>
+              <textarea id="req-cargo" rows="2" required class="form-control" placeholder="e.g., 2x 40ft Containers — Agricultural Commodities (38,500 kg)"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.25rem;">
+              &#128274; Submit Encrypted Service Request
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 3: STAFF / ADMIN HUB FOR OPERATIONS MANAGEMENT
+         ===================================================================== -->
+    <section id="view-staff" class="hidden container section-pad">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem;">
+        <div>
+          <span style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber-800); background: var(--amber-100); padding: 0.2rem 0.6rem; border-radius: 999px;">
+            Internal Dispatch &amp; Fulfillment
+          </span>
+          <h1 style="font-size: 1.75rem; font-weight: 800; color: var(--navy-900); margin-top: 0.35rem;">Staff / Admin Operations Hub</h1>
+          <p style="font-size: 0.88rem; color: var(--slate-600);">Assign coordinators, advance jobs across the 6-stage workflow, and dispatch automated omnichannel alerts.</p>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+          <input
+            type="text"
+            id="ops-search"
+            oninput="renderStaffHub()"
+            class="form-control"
+            style="width: 210px;"
+            placeholder="Search ID, client, route..."
+          />
+          <select id="ops-stage-filter" onchange="renderStaffHub()" class="form-control" style="width: 190px;">
+            <option value="ALL">All 6 Workflow Stages</option>
+            <option value="0">1. Client Request</option>
+            <option value="1">2. Job Status</option>
+            <option value="2">3. Assigned Staff</option>
+            <option value="3">4. Processing</option>
+            <option value="4">5. Completed</option>
+            <option value="5">6. Delivered</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 6-Stage Pipeline Counters -->
+      <div class="stage-counters" id="ops-stage-counters"></div>
+
+      <!-- Operations Queue -->
+      <div class="card" style="overflow: hidden;">
+        <div style="padding: 1rem 1.5rem; background: var(--slate-50); border-bottom: 1px solid var(--slate-200); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem;">
+          <strong style="font-size: 0.95rem; color: var(--navy-900);">Live Shipment Dispatch Queue</strong>
+          <span style="font-size: 0.78rem; color: var(--slate-500);">Changes sync immediately to Client Portal &amp; Management KPIs</span>
+        </div>
+        <div id="ops-queue-list"></div>
+      </div>
+
+      <!-- Automated Omnichannel Customer Communication Engine -->
+      <div class="card omnichannel-panel">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+          <div>
+            <span style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal-600);">Automated Customer Communication Engine</span>
+            <h2 style="font-size: 1.2rem; font-weight: 800; color: var(--navy-900);">7-Channel Automated Dispatch &amp; Template Simulator</h2>
+          </div>
+          <span style="font-size: 0.75rem; font-weight: 700; color: var(--emerald-600); background: var(--emerald-50); padding: 0.3rem 0.75rem; border-radius: 999px;">
+            Auto-Trigger Active on Stage Change
+          </span>
+        </div>
+
+        <!-- 7 Channel Toggle Cards -->
+        <div class="channel-toggles-grid" id="channel-toggles-grid"></div>
+
+        <!-- Template Customizer & Manual Trigger -->
+        <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.1rem; display: grid; grid-template-columns: 1fr; gap: 1rem;">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="comms-shipment-select">Target Shipment</label>
+              <select id="comms-shipment-select" onchange="updateCommsTemplatePreview()" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="comms-channel-select">Dispatch Channel</label>
+              <select id="comms-channel-select" onchange="updateCommsTemplatePreview()" class="form-control">
+                <option value="Email">Email</option>
+                <option value="WhatsApp">WhatsApp</option>
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="Instagram">Instagram</option>
+                <option value="Facebook">Facebook</option>
+                <option value="TikTok">TikTok</option>
+                <option value="X (Twitter)">X (Twitter)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="comms-message-box">Customizable Notification Payload</label>
+            <textarea id="comms-message-box" rows="2" class="form-control mono" style="font-size: 0.8rem;"></textarea>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+            <span style="font-size: 0.75rem; color: var(--slate-500);">Logs delivery receipt and increments Executive Analytics alert counter.</span>
+            <button onclick="dispatchManualNotification()" class="btn btn-teal btn-sm">
+              Send Automated Alert Now &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Automated Omnichannel Comms Log -->
+        <div style="margin-top: 1.25rem;">
+          <strong style="font-size: 0.85rem; color: var(--navy-900); display: block; margin-bottom: 0.6rem;">Automated Omnichannel Comms Log (Recent Dispatches)</strong>
+          <div id="comms-log-list" style="display: flex; flex-direction: column; gap: 0.45rem; max-height: 220px; overflow-y: auto;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 4: MANAGEMENT DASHBOARD (MONITORING, REPORTS & ANALYTICS)
+         ===================================================================== -->
+    <section id="view-management" class="hidden container section-pad">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem;">
+        <div>
+          <span style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal-600);">Executive Intelligence &amp; Governance</span>
+          <h1 style="font-size: 1.75rem; font-weight: 800; color: var(--navy-900);">Management Monitoring, Reports &amp; Analytics</h1>
+          <p style="font-size: 0.88rem; color: var(--slate-600);">Live operational KPIs, 6-stage volume distribution, omnichannel engagement, and coordinator throughput.</p>
+        </div>
+
+        <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+          <button onclick="exportExecutiveCSV()" class="btn btn-teal btn-sm">
+            &#128196; Export Executive CSV Report
+          </button>
+          <button onclick="window.print()" class="btn btn-navy btn-sm">
+            &#128424; Print / Save PDF Report
+          </button>
+        </div>
+      </div>
+
+      <!-- Live KPI Cards -->
+      <div class="kpi-grid" id="mgmt-kpis"></div>
+
+      <!-- Pure CSS/SVG/Canvas Charts Grid -->
+      <div class="charts-grid">
+        <!-- Chart 1: Shipment Volume by 6 Stages -->
+        <div class="card" style="padding: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.1rem;">
+            <div>
+              <h2 style="font-size: 1.05rem; font-weight: 800; color: var(--navy-900);">Shipment Volume by 6-Stage Lifecycle</h2>
+              <p style="font-size: 0.76rem; color: var(--slate-500);">Real-time distribution from Client Request to Delivered</p>
+            </div>
+            <span style="font-size: 0.72rem; font-weight: 700; color: var(--teal-600); background: var(--teal-50); padding: 0.2rem 0.6rem; border-radius: 999px;">Live State</span>
+          </div>
+          <div id="stage-bar-chart"></div>
+        </div>
+
+        <!-- Chart 2: Channel Engagement Breakdown -->
+        <div class="card" style="padding: 1.5rem;">
+          <div style="margin-bottom: 1.1rem;">
+            <h2 style="font-size: 1.05rem; font-weight: 800; color: var(--navy-900);">Omnichannel Alert Engagement</h2>
+            <p style="font-size: 0.76rem; color: var(--slate-500);">Automated customer notifications across 7 platforms</p>
+          </div>
+          <div id="channel-engagement-chart"></div>
+        </div>
+      </div>
+
+      <!-- Staff Workload Performance Table -->
+      <div class="card" style="overflow: hidden;">
+        <div style="padding: 1rem 1.5rem; border-bottom: 1px solid var(--slate-200); display: flex; justify-content: space-between; align-items: center;">
+          <strong style="font-size: 0.95rem; color: var(--navy-900);">Coordinator Workload &amp; SLA Performance</strong>
+          <span style="font-size: 0.75rem; color: var(--slate-500);">Updated automatically on job assignment</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Staff Coordinator</th>
+                <th>Specialty</th>
+                <th>Assigned Jobs</th>
+                <th>Delivered</th>
+                <th>Avg. Turnaround</th>
+                <th>SLA Rating</th>
+              </tr>
+            </thead>
+            <tbody id="mgmt-staff-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       FOOTER (WITH GITHUB PAGES READY NOTE & RESET DEMO BUTTON)
+       ======================================================================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.75rem;">
+            <div class="brand-logo" style="width: 2rem; height: 2rem; font-size: 0.85rem;">GH</div>
+            <strong style="color: var(--white); font-size: 1rem;">GREAT HAYDEN SHIPPING &amp; LOGISTICS</strong>
+          </div>
+          <p style="max-width: 460px; margin-bottom: 0.85rem;">
+            Redesigned Digital Freight Platform integrating Client Service Portal, 6-Stage Operational Tracking, Staff Dispatch Hub, Executive Analytics, and 7-Channel Automated Customer Alerts.
+          </p>
+          <span style="display: inline-block; background: rgba(45, 212, 191, 0.12); color: var(--teal-400); border: 1px solid rgba(45, 212, 191, 0.25); padding: 0.3rem 0.7rem; border-radius: 8px; font-size: 0.74rem; font-weight: 600;">
+            &#128640; GitHub Pages Ready &bull; Standalone Single-File HTML/CSS/JS &bull; Zero Build Tools Required
+          </span>
+        </div>
+
+        <div>
+          <strong style="color: var(--white); display: block; margin-bottom: 0.65rem;">Platform Views</strong>
+          <div style="display: flex; flex-direction: column; gap: 0.45rem; align-items: flex-start;">
+            <button onclick="switchTab('public')" style="color: var(--slate-400);">Public Website</button>
+            <button onclick="switchTab('client')" style="color: var(--slate-400);">Client Service Portal</button>
+            <button onclick="switchTab('staff')" style="color: var(--slate-400);">Staff / Admin Hub</button>
+            <button onclick="switchTab('management')" style="color: var(--slate-400);">Management Dashboard</button>
+          </div>
+        </div>
+
+        <div>
+          <strong style="color: var(--white); display: block; margin-bottom: 0.65rem;">Security &amp; Demo Controls</strong>
+          <div style="display: flex; flex-direction: column; gap: 0.55rem; align-items: flex-start;">
+            <button onclick="openSecurityModal()" style="color: var(--emerald-400); font-weight: 600;">
+              &#128274; Inspect TLS 1.3 Security &amp; SLA
+            </button>
+            <button onclick="resetDemoData()" class="btn btn-outline btn-sm" style="background: rgba(255,255,255,0.06); color: var(--amber-400); border-color: rgba(245,158,11,0.35);">
+              &#8635; Reset Demo Data
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding-top: 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; font-size: 0.75rem; color: var(--slate-500);">
+        <span>&copy; 2026 Great Hayden Shipping &amp; Logistics. All Rights Reserved.</span>
+        <span>1-Year Mobile-Responsiveness &amp; 99.99% Uptime SLA Active</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       SECURITY & DATA ENCRYPTION MODAL
+       ======================================================================= -->
+  <div id="security-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeSecurityModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <span style="font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--emerald-400);">Verified Infrastructure &amp; Compliance</span>
+          <h3 style="font-size: 1.15rem; font-weight: 800;">Website Security Encryption &amp; Availability</h3>
+        </div>
+        <button onclick="closeSecurityModal()" style="color: var(--slate-300); font-size: 1.4rem; line-height: 1;">&times;</button>
+      </div>
+      <div class="modal-body" style="display: flex; flex-direction: column; gap: 1rem; font-size: 0.84rem;">
+        <div style="background: var(--emerald-50); border: 1px solid #a7f3d0; color: #065f46; padding: 0.9rem; border-radius: var(--radius-md);">
+          <strong>End-to-End Client Data Protection Active</strong>
+          <p style="font-size: 0.78rem; margin-top: 0.25rem;">
+            All client service requests, bills of lading, customs records, and tracking queries are encrypted in transit via TLS 1.3 and at rest using AES-256-GCM.
+          </p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+          <div style="display: flex; justify-content: space-between; padding: 0.55rem 0; border-bottom: 1px solid var(--slate-100);">
+            <span style="font-weight: 600;">Transport Layer Encryption</span>
+            <span class="mono" style="font-weight: 700; color: var(--navy-900);">TLS 1.3 / 256-Bit SSL</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 0.55rem 0; border-bottom: 1px solid var(--slate-100);">
+            <span style="font-weight: 600;">Regulatory Data Privacy</span>
+            <span class="mono" style="font-weight: 700; color: var(--navy-900);">GDPR &amp; NDPR Compliant</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 0.55rem 0; border-bottom: 1px solid var(--slate-100);">
+            <span style="font-weight: 600;">Edge WAF &amp; DDoS Shield</span>
+            <span class="mono" style="font-weight: 700; color: var(--emerald-600);">ACTIVE (Anycast CDN)</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 0.55rem 0; border-bottom: 1px solid var(--slate-100);">
+            <span style="font-weight: 600;">Global Availability Check</span>
+            <span class="mono" style="font-weight: 700; color: var(--emerald-600);">99.99% Uptime (4/4 Nodes OK)</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 0.55rem 0;">
+            <span style="font-weight: 600;">Mobile-Responsiveness Guarantee</span>
+            <span class="mono" style="font-weight: 700; color: var(--teal-600);">1-Year Active Support Plan</span>
+          </div>
+        </div>
+
+        <button onclick="closeSecurityModal()" class="btn btn-navy" style="width: 100%;">
+          Close Security Certificate
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION STACK -->
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <!-- =======================================================================
+       VANILLA JAVASCRIPT STATE ENGINE (LOCALSTORAGE PERSISTENCE + ANALYTICS)
+       ======================================================================= -->
+  <script>
+    const STORAGE_KEY = 'great_hayden_logistics_v1';
+
+    const STAGES = [
+      { index: 0, name: 'Client Request', short: 'Request', desc: 'Service request logged & encrypted in client portal.' },
+      { index: 1, name: 'Job Status', short: 'Job Status', desc: 'Booking validated, tariff confirmed & route scheduled.' },
+      { index: 2, name: 'Assigned Staff', short: 'Assigned', desc: 'Dedicated operations coordinator assigned to shipment.' },
+      { index: 3, name: 'Processing', short: 'Processing', desc: 'Active transit, port customs inspection & hub handling.' },
+      { index: 4, name: 'Completed', short: 'Completed', desc: 'Destination clearance complete; staged for final handover.' },
+      { index: 5, name: 'Delivered', short: 'Delivered', desc: 'Consignment delivered with signed digital Proof of Delivery.' }
+    ];
+
+    const COORDINATORS = [
+      { id: 'unassigned', name: 'Unassigned Queue', specialty: 'Pending Allocation', turnaround: '—', sla: '—' },
+      { id: 'amara', name: 'Amara Okafor', specialty: 'Ocean Container Freight', turnaround: '11.4 hrs', sla: '99.5%' },
+      { id: 'david', name: 'David Mensah', specialty: 'Last-Mile & Port Clearance', turnaround: '10.2 hrs', sla: '99.2%' },
+      { id: 'sarah', name: 'Sarah Jenkins', specialty: 'Cold-Chain Logistics', turnaround: '8.9 hrs', sla: '99.7%' },
+      { id: 'tunde', name: 'Tunde Adeyemi', specialty: 'Air Express Cargo', turnaround: '7.6 hrs', sla: '99.4%' }
+    ];
+
+    const CHANNELS = [
+      { name: 'Email', icon: '&#9993;', enabled: true, sentCount: 42 },
+      { name: 'WhatsApp', icon: '&#128172;', enabled: true, sentCount: 68 },
+      { name: 'LinkedIn', icon: '&#128188;', enabled: true, sentCount: 19 },
+      { name: 'Instagram', icon: '&#128247;', enabled: true, sentCount: 15 },
+      { name: 'Facebook', icon: '&#127760;', enabled: true, sentCount: 14 },
+      { name: 'TikTok', icon: '&#127916;', enabled: true, sentCount: 9 },
+      { name: 'X (Twitter)', icon: '&#120143;', enabled: true, sentCount: 23 }
+    ];
+
+    const DEFAULT_SHIPMENTS = [
+      {
+        id: 'GH-88421',
+        clientName: 'Meridian Agro Exports Ltd',
+        email: 'ops@meridianagro.com',
+        phone: '+234 802 441 9012',
+        channel: 'WhatsApp',
+        origin: 'Apapa Port, Lagos',
+        destination: 'Port of Rotterdam, NL',
+        service: 'Ocean Container Freight',
+        cargo: '3x 40ft High-Cube Containers — Cocoa & Cashew (44,200 kg)',
+        stageIndex: 3, // Processing
+        coordinatorId: 'amara',
+        eta: 'Dec 12, 2026',
+        logs: [
+          { stage: 'Client Request', time: 'Dec 01, 09:10', note: 'Encrypted freight booking submitted via Client Portal.' },
+          { stage: 'Job Status', time: 'Dec 01, 11:30', note: 'Container slots confirmed on vessel MV Atlantic Horizon.' },
+          { stage: 'Assigned Staff', time: 'Dec 01, 14:00', note: 'Assigned to Amara Okafor (Ocean Container Freight).' },
+          { stage: 'Processing', time: 'Dec 03, 08:45', note: 'Export customs cleared; vessel departed Lagos anchorage.' }
+        ]
+      },
+      {
+        id: 'GH-90114',
+        clientName: 'BioNova Diagnostics',
+        email: 'supply@bionovamed.com',
+        phone: '+234 809 773 1104',
+        channel: 'Email',
+        origin: 'Frankfurt Airport (FRA)',
+        destination: 'Murtala Muhammed Intl (LOS)',
+        service: 'Cold-Chain Logistics',
+        cargo: '12 Active Thermal Pallets — Lab Reagents 2°C–8°C (2,850 kg)',
+        stageIndex: 4, // Completed
+        coordinatorId: 'sarah',
+        eta: 'Dec 04, 2026',
+        logs: [
+          { stage: 'Client Request', time: 'Dec 02, 13:15', note: 'Urgent cold-chain airlift request logged.' },
+          { stage: 'Job Status', time: 'Dec 02, 14:05', note: 'Airway Bill issued & cold vault reserved.' },
+          { stage: 'Assigned Staff', time: 'Dec 02, 14:20', note: 'Assigned to Sarah Jenkins (Cold-Chain Logistics).' },
+          { stage: 'Processing', time: 'Dec 03, 19:10', note: 'Landed at LOS; regulatory & customs inspection passed.' },
+          { stage: 'Completed', time: 'Dec 04, 07:50', note: 'Terminal release completed; loaded onto refrigerated van.' }
+        ]
+      },
+      {
+        id: 'GH-77309',
+        clientName: 'Titan Heavy Industries',
+        email: 'procurement@titanheavy.ng',
+        phone: '+234 803 550 8821',
+        channel: 'LinkedIn',
+        origin: 'Shanghai Yangshan Port, CN',
+        destination: 'Tin Can Island Port, Lagos',
+        service: 'Last-Mile & Port Clearance',
+        cargo: '2x Industrial Turbine Assemblies (31,000 kg)',
+        stageIndex: 5, // Delivered
+        coordinatorId: 'david',
+        eta: 'Delivered Dec 03',
+        logs: [
+          { stage: 'Client Request', time: 'Nov 24, 10:05', note: 'Port clearance & heavy haulage request received.' },
+          { stage: 'Job Status', time: 'Nov 24, 15:40', note: 'Form M & PAAR documentation verified.' },
+          { stage: 'Assigned Staff', time: 'Nov 25, 09:00', note: 'Assigned to David Mensah (Last-Mile & Port Clearance).' },
+          { stage: 'Processing', time: 'Nov 29, 16:30', note: 'Customs duty settled & physical exam cleared.' },
+          { stage: 'Completed', time: 'Dec 02, 13:15', note: 'Port exit gate pass issued; convoy dispatched.' },
+          { stage: 'Delivered', time: 'Dec 03, 16:10', note: 'Delivered to Agbara Industrial Estate. Digital POD signed.' }
+        ]
+      },
+      {
+        id: 'GH-65210',
+        clientName: 'Kora Fashion & Lifestyle',
+        email: 'fulfillment@korastyle.co',
+        phone: '+234 818 220 4490',
+        channel: 'Instagram',
+        origin: 'Dubai Cargo Village (DXB)',
+        destination: 'Lekki Distribution Hub, Lagos',
+        service: 'Air Express Cargo',
+        cargo: '340 Cartons Seasonal Apparel & Footwear (3,600 kg)',
+        stageIndex: 0, // Client Request
+        coordinatorId: 'unassigned',
+        eta: 'Pending Schedule',
+        logs: [
+          { stage: 'Client Request', time: 'Dec 04, 09:40', note: 'New express air cargo enquiry submitted via Client Portal.' }
+        ]
+      }
+    ];
+
+    const DEFAULT_COMMS_LOGS = [
+      { id: 1, shipmentId: 'GH-88421', channel: 'WhatsApp', status: 'Delivered', time: 'Dec 03, 08:46', text: 'GH-88421 moved to PROCESSING. Vessel departed Apapa Port.' },
+      { id: 2, shipmentId: 'GH-90114', channel: 'Email', status: 'Delivered', time: 'Dec 04, 07:51', text: 'GH-90114 status: COMPLETED. Cold-chain van en route.' },
+      { id: 3, shipmentId: 'GH-77309', channel: 'LinkedIn', status: 'Delivered', time: 'Dec 03, 16:11', text: 'GH-77309 status: DELIVERED. Signed POD archived.' }
+    ];
+
+    // Application State
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          return JSON.parse(saved);
+        }
+      } catch (e) {
+        console.warn('localStorage unavailable, using in-memory state.', e);
+      }
+      return {
+        shipments: JSON.parse(JSON.stringify(DEFAULT_SHIPMENTS)),
+        channels: JSON.parse(JSON.stringify(CHANNELS)),
+        commsLogs: JSON.parse(JSON.stringify(DEFAULT_COMMS_LOGS)),
+        selectedShipmentId: 'GH-88421'
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Could not persist to localStorage.', e);
+      }
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = {
+        shipments: JSON.parse(JSON.stringify(DEFAULT_SHIPMENTS)),
+        channels: JSON.parse(JSON.stringify(CHANNELS)),
+        commsLogs: JSON.parse(JSON.stringify(DEFAULT_COMMS_LOGS)),
+        selectedShipmentId: 'GH-88421'
+      };
+      saveState();
+      refreshAllViews();
+      showToast('Demo data reset to initial Great Hayden shipments.');
+    }
+
+    // =========================================================================
+    // NAVIGATION & ROLE SWITCHING
+    // =========================================================================
+    function switchTab(tab) {
+      ['public', 'client', 'staff', 'management'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.add('hidden');
+        const desktopBtn = document.getElementById(`tab-${t}`);
+        const mobileBtn = document.getElementById(`m-tab-${t}`);
+        if (desktopBtn) desktopBtn.classList.remove('active');
+        if (mobileBtn) mobileBtn.classList.remove('active');
+      });
+
+      document.getElementById(`view-${tab}`).classList.remove('hidden');
+      const activeDesktop = document.getElementById(`tab-${tab}`);
+      const activeMobile = document.getElementById(`m-tab-${tab}`);
+      if (activeDesktop) activeDesktop.classList.add('active');
+      if (activeMobile) activeMobile.classList.add('active');
+
+      const labels = {
+        public: 'Public Website',
+        client: 'Client Service Portal',
+        staff: 'Staff / Admin Hub',
+        management: 'Management Dashboard'
+      };
+      document.getElementById('mobile-role-label').textContent = labels[tab];
+
+      if (tab === 'client') renderClientPortal();
+      if (tab === 'staff') renderStaffHub();
+      if (tab === 'management') renderManagementDashboard();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileDrawer() {
+      document.getElementById('mobile-drawer').classList.toggle('hidden');
+    }
+
+    function updateJobBadges() {
+      const count = state.shipments.length;
+      document.getElementById('nav-job-count').textContent = count;
+      document.getElementById('m-nav-job-count').textContent = count;
+    }
+
+    // =========================================================================
+    // VIEW 1: PUBLIC WEBSITE ACTIONS
+    // =========================================================================
+    function renderPublicChannels() {
+      const container = document.getElementById('public-channels-strip');
+      container.innerHTML = state.channels.map(ch => `
+        <span class="channel-chip">
+          <span>${ch.icon}</span>
+          <span>${ch.name}</span>
+        </span>
+      `).join('');
+    }
+
+    function handleHeroTrack() {
+      const raw = document.getElementById('hero-track-input').value.trim().toUpperCase();
+      if (!raw) {
+        showToast('Enter a Tracking ID (e.g., GH-88421) or click a Demo ID.');
+        return;
+      }
+      const match = state.shipments.find(s => s.id.toUpperCase() === raw);
+      if (match) {
+        state.selectedShipmentId = match.id;
+        saveState();
+        switchTab('client');
+        showToast(`Loaded 6-stage lifecycle telemetry for ${match.id}.`);
+      } else {
+        showToast(`Tracking ID "${raw}" not found. Try GH-88421, GH-90114, GH-77309, or GH-65210.`);
+      }
+    }
+
+    function quickJumpTrack(id) {
+      document.getElementById('hero-track-input').value = id;
+      state.selectedShipmentId = id;
+      saveState();
+      switchTab('client');
+      showToast(`Tracking shipment ${id} in Client Service Portal.`);
+    }
+
+    function openPrefilledRequest(serviceType) {
+      switchTab('client');
+      const select = document.getElementById('req-service');
+      if (select) select.value = serviceType;
+      setTimeout(() => {
+        const nameInput = document.getElementById('req-name');
+        if (nameInput) nameInput.focus();
+      }, 150);
+      showToast(`Pre-selected "${serviceType}" in Service Request Form.`);
+    }
+
+    // =========================================================================
+    // VIEW 2: CLIENT SERVICE PORTAL
+    // =========================================================================
+    function renderClientPortal() {
+      const pillsEl = document.getElementById('client-shipment-pills');
+      pillsEl.innerHTML = state.shipments.map(s => {
+        const active = s.id === state.selectedShipmentId ? 'active' : '';
+        return `
+          <button onclick="selectShipment('${s.id}')" class="ship-pill ${active}">
+            <span class="mono">${s.id}</span>
+            <span class="ship-pill-stage">${STAGES[s.stageIndex].short}</span>
+          </button>
+        `;
+      }).join('');
+
+      const s = state.shipments.find(item => item.id === state.selectedShipmentId) || state.shipments[0];
+      const coord = COORDINATORS.find(c => c.id === s.coordinatorId) || COORDINATORS[0];
+      const pct = Math.round(((s.stageIndex + 1) / STAGES.length) * 100);
+
+      const panel = document.getElementById('client-tracker-panel');
+      panel.innerHTML = `
+        <div class="tracker-banner">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.75rem;">
+            <div>
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem;">
+                <span class="mono" style="font-size: 1.35rem; font-weight: 800; color: var(--amber-400);">${s.id}</span>
+                <span style="font-size: 0.74rem; font-weight: 700; background: rgba(45,212,191,0.18); color: var(--teal-400); border: 1px solid rgba(45,212,191,0.35); padding: 0.25rem 0.65rem; border-radius: 999px;">
+                  Stage ${s.stageIndex + 1}/6: ${STAGES[s.stageIndex].name}
+                </span>
+              </div>
+              <p style="font-size: 0.86rem; color: var(--slate-300); margin-top: 0.35rem;">
+                <strong>${s.clientName}</strong> &bull; ${s.service}
+              </p>
+            </div>
+            <div>
+              <span style="font-size: 0.72rem; color: var(--slate-400); display: block;">Schedule / ETA</span>
+              <strong style="font-size: 0.95rem; color: var(--white);">${s.eta}</strong>
+            </div>
+          </div>
+
+          <div class="route-box">
+            <div>
+              <span style="font-size: 0.68rem; text-transform: uppercase; color: var(--slate-400); display: block;">Origin</span>
+              <strong style="font-size: 0.85rem;">${s.origin}</strong>
+            </div>
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--teal-400); margin-bottom: 0.3rem;">
+                <span>Pipeline Progress</span>
+                <span class="mono">${pct}%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: ${pct}%;"></div>
+              </div>
+            </div>
+            <div style="text-align: left;">
+              <span style="font-size: 0.68rem; text-transform: uppercase; color: var(--slate-400); display: block;">Destination</span>
+              <strong style="font-size: 0.85rem;">${s.destination}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem;">
+          <div>
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.85rem;">
+              <h3 style="font-size: 0.98rem; font-weight: 800; color: var(--navy-900);">6-Stage Operational Lifecycle</h3>
+              <span style="font-size: 0.75rem; color: var(--slate-500);">Auto-Alerts via <strong>${s.channel}</strong></span>
+            </div>
+
+            <div class="stages-grid">
+              ${STAGES.map((st, idx) => {
+                const cls = idx < s.stageIndex ? 'done' : idx === s.stageIndex ? 'current' : '';
+                const statusTag = idx < s.stageIndex ? 'Done' : idx === s.stageIndex ? 'Active' : 'Pending';
+                return `
+                  <div class="stage-step ${cls}">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem;">
+                      <span class="stage-num">${idx < s.stageIndex ? '&#10003;' : idx + 1}</span>
+                      <span style="font-size: 0.68rem; font-weight: 800; text-transform: uppercase;">${statusTag}</span>
+                    </div>
+                    <strong style="font-size: 0.86rem; display: block;">${st.name}</strong>
+                    <p style="font-size: 0.73rem; margin-top: 0.25rem; line-height: 1.4;">${st.desc}</p>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Coordinator & Cargo Metadata -->
+          <div class="form-row-2" style="padding-top: 0.75rem; border-top: 1px solid var(--slate-200);">
+            <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 0.9rem;">
+              <span style="font-size: 0.68rem; font-weight: 700; text-transform: uppercase; color: var(--slate-400); display: block;">Assigned Staff Coordinator</span>
+              <strong style="font-size: 0.92rem; color: var(--navy-900);">${coord.name}</strong>
+              <span style="font-size: 0.76rem; color: var(--slate-600); display: block;">${coord.specialty}</span>
+            </div>
+            <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 0.9rem;">
+              <span style="font-size: 0.68rem; font-weight: 700; text-transform: uppercase; color: var(--slate-400); display: block;">Cargo &amp; Contact</span>
+              <strong style="font-size: 0.85rem; color: var(--navy-900); display: block;">${s.cargo}</strong>
+              <span style="font-size: 0.74rem; color: var(--slate-600);">${s.email} &bull; ${s.phone}</span>
+            </div>
+          </div>
+
+          <!-- Encrypted Audit Log -->
+          <div style="padding-top: 0.75rem; border-top: 1px solid var(--slate-200);">
+            <strong style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--slate-500); display: block; margin-bottom: 0.65rem;">
+              &#128274; Timestamped Encrypted Audit Log
+            </strong>
+            <div style="display: flex; flex-direction: column; gap: 0.55rem;">
+              ${s.logs.slice().reverse().map(log => `
+                <div style="font-size: 0.8rem; padding-left: 0.75rem; border-left: 2px solid var(--teal-500);">
+                  <div style="display: flex; justify-content: space-between; gap: 0.5rem;">
+                    <strong style="color: var(--navy-900);">${log.stage}</strong>
+                    <span class="mono" style="font-size: 0.72rem; color: var(--slate-400);">${log.time}</span>
+                  </div>
+                  <p style="color: var(--slate-600); margin-top: 0.1rem;">${log.note}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectShipment(id) {
+      state.selectedShipmentId = id;
+      saveState();
+      renderClientPortal();
+    }
+
+    function handleCreateShipment(e) {
+      e.preventDefault();
+      const clientName = document.getElementById('req-name').value.trim();
+      const email = document.getElementById('req-email').value.trim();
+      const phone = document.getElementById('req-phone').value.trim();
+      const channel = document.getElementById('req-channel').value;
+      const origin = document.getElementById('req-origin').value.trim();
+      const destination = document.getElementById('req-destination').value.trim();
+      const service = document.getElementById('req-service').value;
+      const cargo = document.getElementById('req-cargo').value.trim();
+
+      const newId = `GH-${Math.floor(10000 + Math.random() * 89999)}`;
+      const nowTime = getTimestamp();
+
+      const newShipment = {
+        id: newId,
+        clientName,
+        email,
+        phone,
+        channel,
+        origin,
+        destination,
+        service,
+        cargo,
+        stageIndex: 0, // Stage 1: Client Request
+        coordinatorId: 'unassigned',
+        eta: 'Awaiting Confirmation',
+        logs: [
+          {
+            stage: 'Client Request',
+            time: nowTime,
+            note: `New ${service} request logged. Automated acknowledgement dispatched via ${channel}.`
+          }
+        ]
+      };
+
+      state.shipments.unshift(newShipment);
+      state.selectedShipmentId = newId;
+      recordCommsDispatch(newId, channel, `${newId} received (${origin} -> ${destination}). Stage: CLIENT REQUEST.`);
+      saveState();
+
+      document.getElementById('new-request-form').reset();
+      updateJobBadges();
+      renderClientPortal();
+      showToast(`Shipment ${newId} created & synced to Staff Hub! Alert sent via ${channel}.`);
+    }
+
+    // =========================================================================
+    // VIEW 3: STAFF / ADMIN HUB FOR OPERATIONS MANAGEMENT
+    // =========================================================================
+    function renderStaffHub() {
+      updateJobBadges();
+
+      // Stage Counters
+      const countersEl = document.getElementById('ops-stage-counters');
+      countersEl.innerHTML = STAGES.map((st, idx) => {
+        const count = state.shipments.filter(s => s.stageIndex === idx).length;
+        return `
+          <div class="card" style="padding: 0.85rem 1rem;">
+            <span style="font-size: 0.68rem; font-weight: 700; text-transform: uppercase; color: var(--slate-400); display: block;">Stage ${idx + 1}</span>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 0.25rem;">
+              <strong style="font-size: 0.84rem; color: var(--navy-900);">${st.short}</strong>
+              <span style="font-size: 1.35rem; font-weight: 800; color: var(--teal-600);">${count}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Filtered Queue
+      const q = (document.getElementById('ops-search').value || '').trim().toLowerCase();
+      const stageFilter = document.getElementById('ops-stage-filter').value;
+
+      const filtered = state.shipments.filter(s => {
+        const matchesStage = stageFilter === 'ALL' || s.stageIndex === parseInt(stageFilter, 10);
+        const matchesQuery = !q ||
+          s.id.toLowerCase().includes(q) ||
+          s.clientName.toLowerCase().includes(q) ||
+          s.origin.toLowerCase().includes(q) ||
+          s.destination.toLowerCase().includes(q);
+        return matchesStage && matchesQuery;
+      });
+
+      const listEl = document.getElementById('ops-queue-list');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div style="padding: 2rem; text-align: center; color: var(--slate-500); font-size: 0.88rem;">No matching shipments found in queue.</div>`;
+      } else {
+        listEl.innerHTML = filtered.map(s => `
+          <div class="ops-job-row">
+            <div style="max-width: 540px;">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.3rem;">
+                <span class="mono" style="font-weight: 800; font-size: 0.98rem; color: var(--navy-900);">${s.id}</span>
+                <span style="font-size: 0.72rem; font-weight: 700; background: var(--teal-50); color: var(--teal-600); border: 1px solid #99f6e4; padding: 0.15rem 0.55rem; border-radius: 999px;">
+                  ${s.stageIndex + 1}. ${STAGES[s.stageIndex].name}
+                </span>
+                <span style="font-size: 0.75rem; color: var(--slate-500);">&bull; ${s.service}</span>
+              </div>
+              <p style="font-size: 0.86rem; font-weight: 700; color: var(--slate-800);">
+                ${s.clientName} <span style="font-weight: 400; color: var(--slate-500);">(${s.origin} &rarr; ${s.destination})</span>
+              </p>
+              <p style="font-size: 0.76rem; color: var(--slate-500); margin-top: 0.2rem;">
+                ${s.cargo} &bull; Preferred Alert: <strong>${s.channel}</strong>
+              </p>
+            </div>
+
+            <div class="ops-controls">
+              <div class="form-group">
+                <label class="form-label" style="font-size: 0.68rem;">Coordinator</label>
+                <select onchange="assignCoordinator('${s.id}', this.value)" class="form-control" style="padding: 0.45rem 0.65rem; font-size: 0.78rem;">
+                  ${COORDINATORS.map(c => `<option value="${c.id}" ${s.coordinatorId === c.id ? 'selected' : ''}>${c.name}</option>`).join('')}
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" style="font-size: 0.68rem;">6-Stage Status</label>
+                <select onchange="advanceShipmentStage('${s.id}', parseInt(this.value, 10))" class="form-control" style="padding: 0.45rem 0.65rem; font-size: 0.78rem;">
+                  ${STAGES.map((st, idx) => `<option value="${idx}" ${s.stageIndex === idx ? 'selected' : ''}>${idx + 1}. ${st.name}</option>`).join('')}
+                </select>
+              </div>
+
+              ${s.stageIndex < 5 ? `
+                <button onclick="advanceShipmentStage('${s.id}', ${s.stageIndex + 1})" class="btn btn-teal btn-sm">
+                  Advance Stage &rarr;
+                </button>
+              ` : `
+                <span style="font-size: 0.76rem; font-weight: 800; color: var(--emerald-600); background: var(--emerald-50); padding: 0.45rem 0.75rem; border-radius: var(--radius-sm);">
+                  Delivered &#10003;
+                </span>
+              `}
+
+              <button onclick="quickJumpTrack('${s.id}')" class="btn btn-outline btn-sm" title="Inspect in Client Portal">
+                Client View
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      renderChannelControls();
+      renderCommsLogs();
+    }
+
+    function assignCoordinator(shipmentId, coordId) {
+      const s = state.shipments.find(item => item.id === shipmentId);
+      const coord = COORDINATORS.find(c => c.id === coordId);
+      if (!s || !coord) return;
+
+      s.coordinatorId = coordId;
+      if (s.stageIndex < 2 && coordId !== 'unassigned') {
+        s.stageIndex = 2; // Auto-move to Stage 3: Assigned Staff
+      }
+      const stageName = STAGES[s.stageIndex].name;
+      const msg = `${s.id} assigned to ${coord.name} (${coord.specialty}). Current stage: ${stageName}.`;
+      s.logs.push({ stage: stageName, time: getTimestamp(), note: `${msg} Automated alert sent via ${s.channel}.` });
+
+      recordCommsDispatch(s.id, s.channel, msg);
+      saveState();
+      renderStaffHub();
+      showToast(`${s.id}: Assigned ${coord.name} & notified client via ${s.channel}.`);
+    }
+
+    function advanceShipmentStage(shipmentId, newStageIdx) {
+      const s = state.shipments.find(item => item.id === shipmentId);
+      if (!s || newStageIdx < 0 || newStageIdx > 5) return;
+
+      s.stageIndex = newStageIdx;
+      const stageName = STAGES[newStageIdx].name;
+      if (newStageIdx === 5) s.eta = 'Delivered Today';
+
+      const msg = `${s.id} (${s.origin} -> ${s.destination}) updated to ${stageName.toUpperCase()}.`;
+      s.logs.push({ stage: stageName, time: getTimestamp(), note: `${msg} Automated alert sent via ${s.channel}.` });
+
+      recordCommsDispatch(s.id, s.channel, msg);
+      saveState();
+      renderStaffHub();
+      showToast(`${s.id} moved to "${stageName}" — Automated ${s.channel} alert sent.`);
+    }
+
+    function renderChannelControls() {
+      const grid = document.getElementById('channel-toggles-grid');
+      grid.innerHTML = state.channels.map((ch, idx) => `
+        <div class="channel-toggle-card ${ch.enabled ? 'enabled' : ''}">
+          <div>
+            <strong style="font-size: 0.85rem; color: var(--navy-900);">${ch.icon} ${ch.name}</strong>
+            <span style="font-size: 0.72rem; color: var(--slate-500); display: block;">${ch.sentCount} alerts sent</span>
+          </div>
+          <button onclick="toggleChannel(${idx})" class="btn btn-sm ${ch.enabled ? 'btn-teal' : 'btn-outline'}">
+            ${ch.enabled ? 'Active' : 'Paused'}
+          </button>
+        </div>
+      `).join('');
+
+      const shipSelect = document.getElementById('comms-shipment-select');
+      const currentVal = shipSelect.value;
+      shipSelect.innerHTML = state.shipments.map(s => `<option value="${s.id}">${s.id} — ${s.clientName}</option>`).join('');
+      if (currentVal && state.shipments.some(s => s.id === currentVal)) {
+        shipSelect.value = currentVal;
+      }
+      updateCommsTemplatePreview();
+    }
+
+    function toggleChannel(idx) {
+      state.channels[idx].enabled = !state.channels[idx].enabled;
+      saveState();
+      renderChannelControls();
+      showToast(`${state.channels[idx].name} automation ${state.channels[idx].enabled ? 'enabled' : 'paused'}.`);
+    }
+
+    function updateCommsTemplatePreview() {
+      const shipId = document.getElementById('comms-shipment-select').value;
+      const channel = document.getElementById('comms-channel-select').value;
+      const s = state.shipments.find(item => item.id === shipId) || state.shipments[0];
+      const coord = COORDINATORS.find(c => c.id === s.coordinatorId) || COORDINATORS[0];
+      const stageName = STAGES[s.stageIndex].name;
+
+      document.getElementById('comms-message-box').value =
+        `[Great Hayden ${channel} Alert] Hello ${s.clientName}, shipment ${s.id} (${s.origin} -> ${s.destination}) is at stage: ${stageName.toUpperCase()}. Coordinator: ${coord.name}.`;
+    }
+
+    function dispatchManualNotification() {
+      const shipId = document.getElementById('comms-shipment-select').value;
+      const channel = document.getElementById('comms-channel-select').value;
+      const text = document.getElementById('comms-message-box').value.trim();
+      if (!text) return;
+
+      recordCommsDispatch(shipId, channel, text);
+      saveState();
+      renderChannelControls();
+      renderCommsLogs();
+      showToast(`Dispatched automated ${channel} message for ${shipId}!`);
+    }
+
+    function recordCommsDispatch(shipmentId, channelName, text) {
+      const chObj = state.channels.find(c => c.name === channelName);
+      if (chObj) chObj.sentCount += 1;
+
+      state.commsLogs.unshift({
+        id: Date.now(),
+        shipmentId,
+        channel: channelName,
+        status: 'Delivered',
+        time: getTimestamp(),
+        text
+      });
+      if (state.commsLogs.length > 25) state.commsLogs.pop();
+    }
+
+    function renderCommsLogs() {
+      const list = document.getElementById('comms-log-list');
+      list.innerHTML = state.commsLogs.map(item => `
+        <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-sm); padding: 0.6rem 0.85rem; font-size: 0.78rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem;">
+          <div>
+            <span class="mono" style="font-weight: 700; color: var(--navy-900);">[${item.channel}] ${item.shipmentId}:</span>
+            <span style="color: var(--slate-700);"> ${item.text}</span>
+          </div>
+          <span class="mono" style="font-size: 0.7rem; color: var(--emerald-600); font-weight: 700;">&#10003; ${item.status} (${item.time})</span>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // VIEW 4: MANAGEMENT DASHBOARD (KPIS, PURE CSS/SVG CHARTS & CSV EXPORT)
+    // =========================================================================
+    function renderManagementDashboard() {
+      const totalJobs = state.shipments.length;
+      const deliveredCount = state.shipments.filter(s => s.stageIndex === 5).length;
+      const totalAlertsSent = state.channels.reduce((sum, c) => sum + c.sentCount, 0);
+
+      // KPI Cards
+      document.getElementById('mgmt-kpis').innerHTML = `
+        <div class="card" style="padding: 1.25rem;">
+          <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--slate-400);">Total Active Jobs</span>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 0.4rem;">
+            <strong style="font-size: 1.85rem; font-weight: 800; color: var(--navy-900);">${totalJobs}</strong>
+            <span style="font-size: 0.72rem; font-weight: 700; color: var(--teal-600); background: var(--teal-50); padding: 0.15rem 0.5rem; border-radius: 999px;">Live Synced</span>
+          </div>
+          <span style="font-size: 0.75rem; color: var(--slate-500); display: block; margin-top: 0.35rem;">${deliveredCount} delivered in current batch</span>
+        </div>
+
+        <div class="card" style="padding: 1.25rem;">
+          <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--slate-400);">On-Time Delivery Rate</span>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 0.4rem;">
+            <strong style="font-size: 1.85rem; font-weight: 800; color: var(--emerald-600);">98.8%</strong>
+            <span style="font-size: 0.72rem; font-weight: 700; color: var(--emerald-600); background: var(--emerald-50); padding: 0.15rem 0.5rem; border-radius: 999px;">+1.4% vs SLA</span>
+          </div>
+          <span style="font-size: 0.75rem; color: var(--slate-500); display: block; margin-top: 0.35rem;">Global target threshold: 96.5%</span>
+        </div>
+
+        <div class="card" style="padding: 1.25rem;">
+          <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--slate-400);">Avg. Turnaround Time</span>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 0.4rem;">
+            <strong style="font-size: 1.85rem; font-weight: 800; color: var(--navy-900);">10.6h</strong>
+            <span style="font-size: 0.72rem; font-weight: 700; color: var(--amber-800); background: var(--amber-100); padding: 0.15rem 0.5rem; border-radius: 999px;">-1.8h faster</span>
+          </div>
+          <span style="font-size: 0.75rem; color: var(--slate-500); display: block; margin-top: 0.35rem;">Request &rarr; Staff Assign: 32 mins</span>
+        </div>
+
+        <div class="card" style="padding: 1.25rem;">
+          <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--slate-400);">Automated Alerts Sent</span>
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-top: 0.4rem;">
+            <strong style="font-size: 1.85rem; font-weight: 800; color: var(--teal-600);">${totalAlertsSent}</strong>
+            <span style="font-size: 0.72rem; font-weight: 700; color: var(--teal-600); background: var(--teal-50); padding: 0.15rem 0.5rem; border-radius: 999px;">7 Channels</span>
+          </div>
+          <span style="font-size: 0.75rem; color: var(--slate-500); display: block; margin-top: 0.35rem;">99.9% webhook delivery rate</span>
+        </div>
+      `;
+
+      // Pure HTML/CSS Bar Chart: Shipment Volume by 6 Stages
+      const maxStageCount = Math.max(1, ...STAGES.map((_, i) => state.shipments.filter(s => s.stageIndex === i).length));
+      const barColors = ['#64748b', '#0284c7', '#6366f1', '#f59e0b', '#0d9488', '#10b981'];
+
+      document.getElementById('stage-bar-chart').innerHTML = STAGES.map((st, idx) => {
+        const count = state.shipments.filter(s => s.stageIndex === idx).length;
+        const widthPct = Math.round((count / maxStageCount) * 100);
+        return `
+          <div class="bar-chart-row">
+            <div style="display: flex; justify-content: space-between; font-size: 0.8rem;">
+              <span style="font-weight: 700; color: var(--navy-900);">${idx + 1}. ${st.name}</span>
+              <span class="mono" style="font-weight: 700; color: var(--slate-600);">${count} job(s)</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: ${Math.max(widthPct, count > 0 ? 12 : 0)}%; background: ${barColors[idx]};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Pure HTML/CSS Bar Chart: Omnichannel Engagement Breakdown
+      const maxChannelCount = Math.max(1, ...state.channels.map(c => c.sentCount));
+      document.getElementById('channel-engagement-chart').innerHTML = state.channels.map(ch => {
+        const widthPct = Math.round((ch.sentCount / maxChannelCount) * 100);
+        return `
+          <div class="bar-chart-row">
+            <div style="display: flex; justify-content: space-between; font-size: 0.78rem;">
+              <span style="font-weight: 600; color: var(--slate-800);">${ch.icon} ${ch.name}</span>
+              <span class="mono" style="font-weight: 700; color: var(--teal-600);">${ch.sentCount} alerts</span>
+            </div>
+            <div class="bar-track" style="height: 9px;">
+              <div class="bar-fill" style="width: ${widthPct}%; background: var(--navy-900);"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Staff Workload Table
+      document.getElementById('mgmt-staff-tbody').innerHTML = COORDINATORS.filter(c => c.id !== 'unassigned').map(c => {
+        const assigned = state.shipments.filter(s => s.coordinatorId === c.id);
+        const deliv = assigned.filter(s => s.stageIndex === 5).length;
+        return `
+          <tr>
+            <td><strong style="color: var(--navy-900);">${c.name}</strong></td>
+            <td style="color: var(--slate-600);">${c.specialty}</td>
+            <td class="mono" style="font-weight: 700;">${assigned.length}</td>
+            <td class="mono" style="font-weight: 700; color: var(--emerald-600);">${deliv}</td>
+            <td style="color: var(--slate-600);">${c.turnaround}</td>
+            <td>
+              <span style="font-size: 0.74rem; font-weight: 800; color: var(--emerald-600); background: var(--emerald-50); padding: 0.2rem 0.55rem; border-radius: 999px;">
+                ${c.sla}
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportExecutiveCSV() {
+      const headers = ['Tracking ID', 'Client Name', 'Service Type', 'Origin', 'Destination', 'Current Stage', 'Assigned Coordinator', 'Preferred Alert Channel', 'ETA'];
+      const rows = state.shipments.map(s => {
+        const coord = COORDINATORS.find(c => c.id === s.coordinatorId) || COORDINATORS[0];
+        return [
+          s.id,
+          `"${s.clientName.replace(/"/g, '""')}"`,
+          `"${s.service}"`,
+          `"${s.origin}"`,
+          `"${s.destination}"`,
+          `"${STAGES[s.stageIndex].name}"`,
+          `"${coord.name}"`,
+          `"${s.channel}"`,
+          `"${s.eta}"`
+        ].join(',');
+      });
+
+      const csvContent = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `Great_Hayden_Executive_Report_${new Date().toISOString().slice(0, 10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast('Exported Great Hayden Executive CSV Report.');
+    }
+
+    // =========================================================================
+    // MODALS, TOASTS & HELPERS
+    // =========================================================================
+    function openSecurityModal() {
+      document.getElementById('security-modal').classList.remove('hidden');
+    }
+
+    function closeSecurityModal() {
+      document.getElementById('security-modal').classList.add('hidden');
+    }
+
+    function getTimestamp() {
+      const now = new Date();
+      return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function showToast(message) {
+      const stack = document.getElementById('toast-stack');
+      const el = document.createElement('div');
+      el.className = 'toast-item';
+      el.innerHTML = `
+        <span>${message}</span>
+        <button onclick="this.parentElement.remove()" style="color: var(--slate-400); font-weight: 800; font-size: 1.1rem;">&times;</button>
+      `;
+      stack.appendChild(el);
+      setTimeout(() => {
+        if (el.parentElement) el.remove();
+      }, 4200);
+    }
+
+    function refreshAllViews() {
+      renderPublicChannels();
+      updateJobBadges();
+      renderClientPortal();
+      renderStaffHub();
+      renderManagementDashboard();
+    }
+
+    window.onload = function () {
+      refreshAllViews();
+    };
+  </script>
+</body>
+</html>
