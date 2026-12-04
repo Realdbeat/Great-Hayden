@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Great Hayden Shipping & Logistics | Global Freight & Operations Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & PURE CSS RESET (ZERO BUILD TOOLS, GITHUB PAGES READY)
+       ========================================================================= */
+    :root {
+      --navy-950: #050d1a;
+      --navy-900: #0a192f;
+      --navy-800: #112240;
+      --navy-700: #1e3a5f;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --amber-500: #f59e0b;
+      --amber-400: #fbbf24;
+      --amber-100: #fef3c7;
+      --amber-800: #92400e;
+      --teal-600: #0d9488;
+      --teal-500: #14b8a6;
+      --teal-400: #2dd4bf;
+      --teal-50: #f0fdfa;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-400: #34d399;
+      --emerald-50: #ecfdf5;
+      --white: #ffffff;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --shadow-sm: 0 1px 3px rgba(10, 25, 47, 0.08);
+      --shadow-md: 0 4px 14px rgba(10, 25, 47, 0.1);
+      --shadow-lg: 0 14px 32px rgba(5, 13, 26, 0.18);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--slate-800);
+      background-color: var(--slate-50);
+      line-height: 1.5;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .container { padding: 0 1.5rem; }
+    }
+
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       2. TOP SECURITY & SLA STATUS BAR
+       ========================================================================= */
+    .security-bar {
+      background: var(--navy-950);
+      color: var(--slate-300);
+      font-size: 0.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .security-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+    }
+
+    .sec-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .sec-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--emerald-400);
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      transition: background 0.2s;
+    }
+
+    .sec-pill-btn:hover {
+      background: rgba(16, 185, 129, 0.2);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald-400);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+      70% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .mobile-sla-badge {
+      color: var(--amber-400);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* =========================================================================
+       3. STICKY HEADER & ROLE SWITCHER NAVIGATION
+       ========================================================================= */
+    .main-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(10, 25, 47, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 4.5rem;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-align: left;
+    }
+
+    .brand-logo {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--amber-400), var(--amber-500));
+      color: var(--navy-950);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      color: var(--white);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      display: block;
+    }
+
+    .brand-sub {
+      color: var(--teal-400);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .desktop-nav {
+      display: none;
+      background: var(--navy-950);
+      padding: 0.3rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 0.25rem;
+    }
+
+    @media (min-width: 1024px) {
+      .desktop-nav { display: flex; align-items: center; }
+    }
+
+    .nav-tab {
+      color: var(--slate-300);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s;
+    }
+
+    .nav-tab:hover {
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-tab.active {
+      background: var(--amber-500);
+      color: var(--navy-950);
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+    }
+
+    .nav-badge {
+      background: var(--navy-900);
+      color: var(--amber-400);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+    }
+
+    .nav-tab.active .nav-badge {
+      background: var(--navy-950);
+      color: var(--white);
+    }
+
+    .mobile-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      .mobile-controls { display: none; }
+    }
+
+    .mobile-role-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--amber-400);
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 0.3rem 0.6rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .hamburger-btn {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: var(--radius-sm);
+      background: var(--navy-800);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .mobile-drawer {
+      background: var(--navy-900);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.75rem 1rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    @media (min-width: 1024px) {
+      .mobile-drawer { display: none !important; }
+    }
+
+    .mobile-nav-item {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      color: var(--slate-200);
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .mobile-nav-item.active {
+      background: var(--amber-500);
+      color: var(--navy-950);
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       4. SHARED COMPONENTS (CARDS, BUTTONS, BADGES, FORMS)
+       ========================================================================= */
+    main {
+      flex: 1;
+    }
+
+    .section-pad {
+      padding: 2rem 0 3.5rem;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 0.875rem;
+      padding: 0.7rem 1.25rem;
+      border-radius: var(--radius-md);
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--amber-500);
+      color: var(--navy-950);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--amber-400);
+      transform: translateY(-1px);
+    }
+
+    .btn-navy {
+      background: var(--navy-900);
+      color: var(--white);
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-800);
+    }
+
+    .btn-teal {
+      background: var(--teal-600);
+      color: var(--white);
+    }
+
+    .btn-teal:hover {
+      background: var(--teal-500);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--navy-900);
+      border: 1px solid var(--slate-300);
+    }
+
+    .btn-outline:hover {
+      background: var(--slate-100);
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.85rem;
+      font-size: 0.78rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--slate-700);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--slate-300);
+      font-size: 0.875rem;
+      color: var(--slate-900);
+      background: var(--white);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--teal-600);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+    }
+
+    /* =========================================================================
+       5. VIEW 1: PUBLIC SHIPPING & LOGISTICS WEBSITE
+       ========================================================================= */
+    .hero {
+      background-color: var(--navy-900);
+      background-image:
+        radial-gradient(circle at 85% 20%, rgba(20, 184, 166, 0.18), transparent 45%),
+        radial-gradient(circle at 10% 85%, rgba(245, 158, 11, 0.14), transparent 40%),
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: var(--white);
+      padding: 3rem 0 4rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    @media (min-width: 1024px) {
+      .hero { padding: 4.5rem 0 5.5rem; }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid { grid-template-columns: 7fr 5fr; }
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      color: var(--teal-400);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4.5vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-title span {
+      color: var(--amber-400);
+    }
+
+    .hero-desc {
+      color: var(--slate-300);
+      font-size: 1.02rem;
+      max-width: 620px;
+      margin-bottom: 1.75rem;
+    }
+
+    .track-box {
+      background: rgba(17, 34, 64, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-lg);
+      max-width: 620px;
+    }
+
+    .track-box-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--teal-400);
+      margin-bottom: 0.6rem;
+    }
+
+    .track-input-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    @media (min-width: 540px) {
+      .track-input-row { flex-direction: row; }
+    }
+
+    .track-input {
+      flex: 1;
+      background: var(--navy-950);
+      border: 1px solid var(--slate-700);
+      color: var(--white);
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-md);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+    }
+
+    .track-input:focus {
+      outline: none;
+      border-color: var(--amber-400);
+    }
+
+    .demo-ids {
+      margin-top: 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.75rem;
+      color: var(--slate-400);
+    }
+
+    .demo-id-chip {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--teal-400);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    .demo-id-chip:hover {
+      background: rgba(45, 212, 191, 0.22);
+      color: var(--white);
+    }
+
+    .hero-telemetry-card {
+      background: rgba(17, 34, 64, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .telemetry-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .telemetry-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .t-stat-box {
+      background: var(--navy-950);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    @media (min-width: 640px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .service-card {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--teal-500);
+    }
+
+    .service-icon {
+      width: 3rem;
+      height: 3rem;
+      border-radius: var(--radius-md);
+      background: var(--navy-900);
+      color: var(--amber-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .network-banner {
+      margin-top: 2.5rem;
+      background: var(--navy-900);
+      color: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .network-banner { grid-template-columns: 7fr 5fr; }
+    }
+
+    .channel-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .channel-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--navy-800);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--slate-200);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    /* =========================================================================
+       6. VIEW 2: INTEGRATED CLIENT SERVICE PORTAL
+       ========================================================================= */
+    .portal-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .portal-grid { grid-template-columns: 7fr 5fr; }
+    }
+
+    .shipment-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .ship-pill {
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-md);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--white);
+      border: 1px solid var(--slate-300);
+      color: var(--slate-700);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s;
+    }
+
+    .ship-pill.active {
+      background: var(--navy-900);
+      color: var(--white);
+      border-color: var(--navy-900);
+    }
+
+    .ship-pill-stage {
+      font-size: 0.68rem;
+      padding: 0.12rem 0.45rem;
+      border-radius: 6px;
+      background: var(--slate-100);
+      color: var(--slate-700);
+    }
+
+    .ship-pill.active .ship-pill-stage {
+      background: var(--amber-500);
+      color: var(--navy-950);
+    }
+
+    .tracker-banner {
+      background: var(--navy-900);
+      color: var(--white);
+      padding: 1.5rem;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+
+    .route-box {
+      margin-top: 1.25rem;
+      background: var(--navy-950);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    @media (min-width: 640px) {
+      .route-box { grid-template-columns: 1fr 1fr 1fr; }
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--slate-800);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal-400), var(--emerald-400));
+      transition: width 0.4s ease;
+    }
+
+    .stages-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 540px) {
+      .stages-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 768px) {
+      .stages-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .stage-step {
+      padding: 0.9rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--slate-200);
+      background: var(--slate-50);
+      color: var(--slate-400);
+    }
+
+    .stage-step.done {
+      background: var(--emerald-50);
+      border-color: #a7f3d0;
+      color: var(--navy-900);
+    }
+
+    .stage-step.current {
+      background: var(--teal-50);
+      border-color: var(--teal-500);
+      color: var(--navy-900);
+      box-shadow: 0 0 0 2px rgba(20, 184, 166, 0.18);
+    }
+
+      .stage-num {
+      width: 1.55rem;
+      height: 1.55rem;
+      border-radius: 50%;
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--slate-200);
+      color: var(--slate-600);
+    }
+
+    .stage-step.done .stage-num {
+      background: var(--emerald-500);
+      color: var(--white);
+    }
+
+    .stage-step.current .stage-num {
+      background: var(--teal-600);
+      color: var(--white);
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+
+    @media (min-width: 540px) {
+      .form-row-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* =========================================================================
+       7. VIEW 3: STAFF / ADMIN HUB FOR OPERATIONS MANAGEMENT
+       ========================================================================= */
+    .stage-counters {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .stage-counters { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .stage-counters { grid-template-columns: repeat(6, 1fr); }
+    }
+
+    .ops-job-row {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    @media (min-width: 1024px) {
+      .ops-job-row {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .ops-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 0.65rem;
+    }
+
+    .omnichannel-panel {
+      margin-top: 2rem;
+      padding: 1.5rem;
+    }
+
+    .channel-toggles-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .channel-toggles-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .channel-toggles-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .channel-toggle-card {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      background: var(--slate-50);
+    }
+
+    .channel-toggle-card.enabled {
+      background: var(--white);
+      border-color: var(--teal-500);
+    }
+
+    /* =========================================================================
+       8. VIEW 4: MANAGEMENT DASHBOARD (CHARTS & REPORTS)
+       ========================================================================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    @media (min-width: 1024px) {
+      .charts-grid { grid-template-columns: 7fr 5fr; }
+    }
+
+    .bar-chart-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 12px;
+      background: var(--slate-100);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      background: var(--slate-50);
+      color: var(--slate-500);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.85rem 1.25rem;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    td {
+      padding: 0.9rem 1.25rem;
+      border-bottom: 1px solid var(--slate-100);
+      font-size: 0.85rem;
+    }
+
+    /* =========================================================================
+       9. MODALS, TOASTS & FOOTER
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(5, 13, 26, 0.78);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      max-width: 600px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--slate-200);
+    }
+
+    .modal-head {
+      background: var(--navy-900);
+      color: var(--white);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+    }
+
+    .toast-stack {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-width: 360px;
+      width: calc(100% - 2.5rem);
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      background: var(--navy-900);
+      color: var(--white);
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--amber-400);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.82rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .site-footer {
+      background: var(--navy-950);
+      color: var(--slate-400);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 2.5rem 0 2rem;
+      margin-top: auto;
+      font-size: 0.82rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+    }
+
+    @media print {
+      .security-bar, .main-header, .site-footer, .no-print { display: none !important; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =======================================================================
+       TOP SECURITY & SLA STATUS BAR
+       ======================================================================= -->
+  <div class="security-bar">
+    <div class="container security-bar-inner">
+      <div class="sec-group">
+        <button onclick="openSecurityModal()" class="sec-pill-btn" title="Click to inspect security & encryption architecture">
+          <span class="pulse-dot"></span>
+          <span>TLS 1.3 256-Bit Encrypted &bull; ISO 27001 &bull; 99.99% Uptime SLA</span>
+        </button>
+        <span class="mobile-sla-badge">
+          &#128241; 1-Year Mobile-Responsiveness &amp; Uptime Support Active
+        </span>
+      </div>
+      <div class="sec-group">
+        <button onclick="switchTab('staff')" style="color: var(--teal-400); font-weight: 600;">
+          7 Omnichannel Integrations Active &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       STICKY HEADER & ROLE SWITCHER NAVIGATION
+       ======================================================================= -->
+  <header class="main-header">
+    <div class="container header-inner">
+      <button onclick="switchTab('public')" class="brand">
+        <div class="brand-logo">GH</div>
+        <div>
+          <span class="brand-title">GREAT HAYDEN</span>
+          <span class="brand-sub">Shipping &amp; Logistics</span>
+        </div>
+      </button>
+
+      <!-- Desktop Role Tabs -->
+      <nav class="desktop-nav" aria-label="Primary Workspace Switcher">
+        <button onclick="switchTab('public')" id="tab-public" class="nav-tab active">
+          Public Website
+        </button>
+        <button onclick="switchTab('client')" id="tab-client" class="nav-tab">
+          Client Service Portal
+        </button>
+        <button onclick="switchTab('staff')" id="tab-staff" class="nav-tab">
+          Staff / Admin Hub
+          <span id="nav-job-count" class="nav-badge">4</span>
+        </button>
+        <button onclick="switchTab('management')" id="tab-management" class="nav-tab">
+          Management Dashboard
+        </button>
+      </nav>
+
+      <!-- Mobile Controls -->
+      <div class="mobile-controls">
+        <span id="mobile-role-label" class="mobile-role-tag">Public Website</span>
+        <button onclick="toggleMobileDrawer()" class="hamburger-btn" aria-label="Toggle Navigation Menu">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer hidden">
+      <button onclick="switchTab('public'); toggleMobileDrawer()" id="m-tab-public" class="mobile-nav-item active">
+        <span>1. Public Website (Landing &amp; Tracking)</span>
+        <span>&rarr;</span>
+      </button>
+      <button onclick="switchTab('client'); toggleMobileDrawer()" id="m-tab-client" class="mobile-nav-item">
+        <span>2. Client Service Portal (6-Stage Tracker)</span>
+        <span>&rarr;</span>
+      </button>
+      <button onclick="switchTab('staff'); toggleMobileDrawer()" id="m-tab-staff" class="mobile-nav-item">
+        <span>3. Staff / Admin Operations Hub</span>
+        <span id="m-nav-job-count" class="nav-badge">4</span>
+      </button>
+      <button onclick="switchTab('management'); toggleMobileDrawer()" id="m-tab-management" class="mobile-nav-item">
+        <span>4. Management Analytics Dashboard</span>
+        <span>&rarr;</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         VIEW 1: PUBLIC WEBSITE (LANDING & INSTANT TRACKING)
+         ===================================================================== -->
+    <section id="view-public">
+      <div class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="hero-kicker">
+              <span>&#9875;</span>
+              <span>Enterprise Maritime, Air &amp; Supply Chain Operations</span>
+            </div>
+            <h1 class="hero-title">
+              Precision Global Shipping With <span>End-to-End Visibility.</span>
+            </h1>
+            <p class="hero-desc">
+              Great Hayden Shipping &amp; Logistics connects ocean freight, air express cargo, customs clearance, and cold-chain distribution into a single encrypted client and operations platform.
+            </p>
+
+            <!-- Instant Shipment Tracking Bar -->
+            <div class="track-box">
+              <label for="hero-track-input" class="track-box-label">
+                Instant Live Shipment Tracker (6-Stage Lifecycle)
+              </label>
+              <div class="track-input-row">
+                <input
+                  type="text"
+                  id="hero-track-input"
+                  class="track-input"
+                  placeholder="Enter Tracking ID (e.g., GH-88421)"
+                  onkeydown="if(event.key==='Enter') handleHeroTrack()"
+                />
+                <button onclick="handleHeroTrack()" class="btn btn-primary">
+                  Track Shipment &rarr;
+                </button>
+              </div>
+              <div class="demo-ids">
+                <span>Pre-loaded Demo IDs:</span>
+                <button onclick="quickJumpTrack('GH-88421')" class="demo-id-chip">GH-88421</button>
+                <button onclick="quickJumpTrack('GH-90114')" class="demo-id-chip">GH-90114</button>
+                <button onclick="quickJumpTrack('GH-77309')" class="demo-id-chip">GH-77309</button>
+                <button onclick="quickJumpTrack('GH-65210')" class="demo-id-chip">GH-65210</button>
+              </div>
+            </div>
+
+            <div style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
+              <button onclick="openPrefilledRequest('Ocean Container Freight')" class="btn btn-teal">
+                + Submit Service Request
+              </button>
+              <button onclick="switchTab('staff')" class="btn btn-outline" style="background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.2);">
+                Open Staff Operations Hub
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Telemetry Summary Card -->
+          <div class="hero-telemetry-card">
+            <div class="telemetry-header">
+              <div>
+                <span style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--slate-400); font-weight: 700;">Live Operations Telemetry</span>
+                <h2 style="font-size: 1.15rem; font-weight: 800;">Great Hayden Control Tower</h2>
+              </div>
+              <span style="font-size: 0.72rem; font-weight: 700; color: var(--emerald-400); background: rgba(16,185,129,0.14); padding: 0.25rem 0.65rem; border-radius: 999px; border: 1px solid rgba(16,185,129,0.3);">
+                All Nodes Online
+              </span>
+            </div>
+
+            <div style="background: var(--navy-950); padding: 1rem; border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,0.08);">
+              <div style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 0.5rem;">
+                <span class="mono" style="color: var(--teal-400); font-weight: 700;">WORKFLOW PIPELINE</span>
+                <span style="color: var(--slate-400);">6 Verified Milestones</span>
+              </div>
+              <p style="font-size: 0.78rem; color: var(--slate-300); line-height: 1.6;">
+                Client Request &rarr; Job Status &rarr; Assigned Staff &rarr; Processing &rarr; Completed &rarr; Delivered
+              </p>
+            </div>
+
+            <div class="telemetry-stats">
+              <div class="t-stat-box">
+                <span style="font-size: 0.72rem; color: var(--slate-400); display: block;">On-Time Delivery</span>
+                <strong style="font-size: 1.5rem; font-weight: 800; color: var(--white);">98.8%</strong>
+                <span style="font-size: 0.7rem; color: var(--emerald-400); display: block;">Global SLA Verified</span>
+              </div>
+              <div class="t-stat-box">
+                <span style="font-size: 0.72rem; color: var(--slate-400); display: block;">Alert Channels</span>
+                <strong style="font-size: 1.5rem; font-weight: 800; color: var(--amber-400);">7 Synced</strong>
+                <span style="font-size: 0.7rem; color: var(--slate-400); display: block;">Email, WhatsApp &amp; Social</span>
+              </div>
+            </div>
+
+            <button onclick="openSecurityModal()" style="background: rgba(45, 212, 191, 0.1); border: 1px solid rgba(45, 212, 191, 0.25); border-radius: var(--radius-md); padding: 0.85rem; text-align: left; color: var(--slate-200); font-size: 0.78rem;">
+              <strong style="color: var(--teal-400); display: block; margin-bottom: 0.2rem;">&#128274; Enterprise Data Encryption &amp; Availability</strong>
+              Protected with TLS 1.3, AES-256 storage encryption, WAF DDoS mitigation, and 1-Year Mobile-Responsiveness SLA.
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Freight & Shipping Services -->
+      <div class="container section-pad">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem;">
+          <div>
+            <span style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal-600);">Core Freight Solutions</span>
+            <h2 style="font-size: 1.75rem; font-weight: 800; color: var(--navy-900); margin-top: 0.25rem;">Global Shipping &amp; Supply Chain Services</h2>
+          </div>
+          <p style="font-size: 0.88rem; color: var(--slate-600); max-width: 440px;">
+            Click any service below to open the Client Service Portal with your shipping mode pre-selected.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Service 1 -->
+          <div class="card service-card">
+            <div>
+<button onclick="openPrefilledRequest('Ocean Container Freight')" class="btn btn-navy btn-sm" style="width: 100%;">
+              Request Quote / Book &rarr;
+            </button>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="card service-card">
+            <div>
+              <div class="service-icon">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+              </div>
+              <h3 style="font-size: 1.08rem; font-weight: 800; color: var(--navy-900); margin-bottom: 0.5rem;">Air Express Cargo</h3>
+              <p style="font-size: 0.85rem; color: var(--slate-600); margin-bottom: 1.25rem;">
+                Priority global airlift with next-flight-out dispatch for urgent industrial equipment, retail, and electronics.
+              </p>
+            </div>
+            <button onclick="openPrefilledRequest('Air Express Cargo')" class="btn btn-navy btn-sm" style="width: 100%;">
+              Request Quote / Book &rarr;
+            </button>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="card service-card">
+            <div>
+              <div class="service-icon">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
+              <h3 style="font-size: 1.08rem; font-weight: 800; color: var(--navy-900); margin-bottom: 0.5rem;">Last-Mile &amp; Port Clearance</h3>
+              <p style="font-size: 0.85rem; color: var(--slate-600); margin-bottom: 1.25rem;">
+                End-to-end customs brokerage, port terminal release, and GPS-tracked inland haulage to your warehouse.
+              </p>
+            </div>
+            <button onclick="openPrefilledRequest('Last-Mile & Port Clearance')" class="btn btn-navy btn-sm" style="width: 100%;">
+              Request Quote / Book &rarr;
+            </button>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="card service-card">
+            <div>
+              <div class="service-icon">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-7.5-4.5l15-9m0 9l-15-9"/></svg>
+              </div>
+              <h3 style="font-size: 1.08rem; font-weight: 800; color: var(--navy-900); margin-bottom: 0.5rem;">Cold-Chain Logistics</h3>
+              <p style="font-size: 0.85rem; color: var(--slate-600); margin-bottom: 1.25rem;">
+                Temperature-controlled reefer containers and validated pharma air vaults with continuous thermal telemetry.
+              </p>
+            </div>
+            <button onclick="openPrefilledRequest('Cold-Chain Logistics')" class="btn btn-navy btn-sm" style="width: 100%;">
+              Request Quote / Book &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Global Network & Automated Customer Communication Banner -->
+        <div class="network-banner">
+          <div>
+            <span style="display: inline-block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber-400); margin-bottom: 0.5rem;">
+              Automated Omnichannel Customer Updates
+            </span>
+            <h3 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.65rem;">
+              Real-Time Status Alerts Across All 7 Customer Channels
+            </h3>
+            <p style="font-size: 0.88rem; color: var(--slate-300);">
+              Whenever Great Hayden updates a job—from <strong>Client Request</strong> and <strong>Assigned Staff</strong> to <strong>Delivered</strong>—automated notifications are dispatched via Email, WhatsApp, LinkedIn, Instagram, Facebook, TikTok, and X (Twitter).
+            </p>
+          </div>
+          <div>
+            <div class="channel-chip-list" id="public-channels-strip"></div>
+            <div style="margin-top: 1rem;">
+              <button onclick="switchTab('staff')" class="btn btn-primary btn-sm">
+                Configure &amp; Test Omnichannel Alerts &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 2: INTEGRATED CLIENT SERVICE PORTAL
+         ===================================================================== -->
+    <section id="view-client" class="hidden container section-pad">
+      <div style="margin-bottom: 1.5rem;">
+        <span style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal-600);">Integrated Client Service Portal</span>
+        <h1 style="font-size: 1.75rem; font-weight: 800; color: var(--navy-900);">Service Requests, Enquiries &amp; 6-Stage Pipeline Tracking</h1>
+        <p style="font-size: 0.88rem; color: var(--slate-600);">Select any shipment below or submit a new shipping request (persisted in local browser storage).</p>
+      </div>
+
+      <!-- Shipment Selector Bar -->
+      <div class="shipment-pills" id="client-shipment-pills"></div>
+
+      <div class="portal-grid">
+        <!-- Left: 6-Stage Interactive Tracker -->
+        <div class="card" id="client-tracker-panel"></div>
+
+        <!-- Right: New Service Request / Enquiry Form -->
+        <div class="card" style="padding: 1.5rem;">
+          <div style="border-bottom: 1px solid var(--slate-200); padding-bottom: 0.9rem; margin-bottom: 1.1rem;">
+            <h2 style="font-size: 1.1rem; font-weight: 800; color: var(--navy-900);">New Service Request / Enquiry</h2>
+            <p style="font-size: 0.78rem; color: var(--slate-500);">Generates a live tracking ID and syncs directly to the Staff Operations Hub.</p>
+          </div>
+
+          <form id="new-request-form" onsubmit="handleCreateShipment(event)" style="display: flex; flex-direction: column; gap: 0.9rem;">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="req-name">Client / Company Name *</label>
+                <input id="req-name" type="text" required class="form-control" placeholder="e.g., Horizon Global Trade" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="req-email">Client Email *</label>
+                <input id="req-email" type="email" required class="form-control" placeholder="logistics@company.com" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="req-phone">Phone / WhatsApp Handle *</label>
+                <input id="req-phone" type="text" required class="form-control" placeholder="+234 801 234 5678" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="req-channel">Preferred Notification Channel *</label>
+                <select id="req-channel" class="form-control">
+                  <option value="WhatsApp">WhatsApp</option>
+                  <option value="Email">Email</option>
+                  <option value="LinkedIn">LinkedIn</option>
+                  <option value="Instagram">Instagram</option>
+                  <option value="Facebook">Facebook</option>
+                  <option value="TikTok">TikTok</option>
+                  <option value="X (Twitter)">X (Twitter)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="req-origin">Origin Port / City *</label>
+                <input id="req-origin" type="text" required class="form-control" placeholder="e.g., Apapa Port, Lagos" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="req-destination">Destination Port / City *</label>
+                <input id="req-destination" type="text" required class="form-control" placeholder="e.g., Antwerp, Belgium" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="req-service">Service Type *</label>
+              <select id="req-service" class="form-control">
+                <option value="Ocean Container Freight">Ocean Container Freight</option>
+                <option value="Air Express Cargo">Air Express Cargo</option>
+                <option value="Last-Mile & Port Clearance">Last-Mile &amp; Port Clearance</option>
+                <option value="Cold-Chain Logistics">Cold-Chain Logistics</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="req-cargo">Cargo Details &amp; Weight *</label>
+              <textarea id="req-cargo" rows="2" required class="form-control" placeholder="e.g., 2x 40ft Containers — Agricultural Commodities (38,500 kg)"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.25rem;">
+              &#128274; Submit Encrypted Service Request
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 3: STAFF / ADMIN HUB FOR OPERATIONS MANAGEMENT
+         ===================================================================== -->
+    <section id="view-staff" class="hidden container section-pad">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem;">
+        <div>
+          <span style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber-800); background: var(--amber-100); padding: 0.2rem 0.6rem; border-radius: 999px;">
+            Internal Dispatch &amp; Fulfillment
+          </span>
+          <h1 style="font-size: 1.75rem; font-weight: 800; color: var(--navy-900); margin-top: 0.35rem;">Staff / Admin Operations Hub</h1>
+          <p style="font-size: 0.88rem; color: var(--slate-600);">Assign coordinators, advance jobs across the 6-stage workflow, and dispatch automated omnichannel alerts.</p>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+          <input
+            type="text"
+            id="ops-search"
+            oninput="renderStaffHub()"
+            class="form-control"
+            style="width: 210px;"
+            placeholder="Search ID, client, route..."
+          />
+          <select id="ops-stage-filter" onchange="renderStaffHub()" class="form-control" style="width: 190px;">
+            <option value="ALL">All 6 Workflow Stages</option>
+            <option value="0">1. Client Request</option>
+            <option value="1">2. Job Status</option>
+            <option value="2">3. Assigned Staff</option>
+            <option value="3">4. Processing</option>
+            <option value="4">5. Completed</option>
+            <option value="5">6. Delivered</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 6-Stage Pipeline Counters -->
+      <div class="stage-counters" id="ops-stage-counters"></div>
+
+      <!-- Operations Queue -->
+      <div class="card" style="overflow: hidden;">
+        <div style="padding: 1rem 1.5rem; background: var(--slate-50); border-bottom: 1px solid var(--slate-200); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem;">
+          <strong style="font-size: 0.95rem; color: var(--navy-900);">Live Shipment Dispatch Queue</strong>
+          <span style="font-size: 0.78rem; color: var(--slate-500);">Changes sync immediately to Client Portal &amp; Management KPIs</span>
+        </div>
+        <div id="ops-queue-list"></div>
+      </div>
+
+      <!-- Automated Omnichannel Customer Communication Engine -->
+      <div class="card omnichannel-panel">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+          <div>
+            <span style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal-600);">Automated Customer Communication Engine</span>
+            <h2 style="font-size: 1.2rem; font-weight: 800; color: var(--navy-900);">7-Channel Automated Dispatch &amp; Template Simulator</h2>
+          </div>
+          <span style="font-size: 0.75rem; font-weight: 700; color: var(--emerald-600); background: var(--emerald-50); padding: 0.3rem 0.75rem; border-radius: 999px;">
+            Auto-Trigger Active on Stage Change
+          </span>
+        </div>
+
+        <!-- 7 Channel Toggle Cards -->
+        <div class="channel-toggles-grid" id="channel-toggles-grid"></div>
+
+        <!-- Template Customizer & Manual Trigger -->
+        <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); padding: 1.1rem; display: grid; grid-template-columns: 1fr; gap: 1rem;">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="form-label" for="comms-shipment-select">Target Shipment</label>
+              <select id="comms-shipment-select" onchange="updateCommsTemplatePreview()" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="comms-channel-select">Dispatch Channel</label>
+              <select id="comms-channel-select" onchange="updateCommsTemplatePreview()" class="form-control">
+                <option value="Email">Email</option>
+                <option value="WhatsApp">WhatsApp</option>
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="Instagram">Instagram</option>
+                <option value="Facebook">Facebook</option>
+                <option value="TikTok">TikTok</option>
+                <option value="X (Twitter)">X (Twitter)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="comms-message-box">Customizable Notification Payload</label>
+            <textarea id="comms-message-box" rows="2" class="form-control mono" style="font-size: 0.8rem;"></textarea>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+            <span style="font-size: 0.75rem; color: var(--slate-500);">Logs delivery receipt and increments Executive Analytics alert counter.</span>
+            <button onclick="dispatchManualNotification()" class="btn btn-teal btn-sm">
+              Send Automated Alert Now &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Automated Omnichannel Comms Log -->
+        <div style="margin-top: 1.25rem;">
+          <strong style="font-size: 0.85rem; color: var(--navy-900); display: block; margin-bottom: 0.6rem;">Automated Omnichannel Comms Log (Recent Dispatches)</strong>
+          <div id="comms-log-list" style="display: flex; flex-direction: column; gap: 0.45rem; max-height: 220px; overflow-y: auto;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 4: MANAGEMENT DASHBOARD (MONITORING, REPORTS & ANALYTICS)
+         ===================================================================== -->
+    <section id="view-management" class="hidden container section-pad">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem;">
+        <div>
+          <span style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal-600);">Executive Intelligence &amp; Governance</span>
+          <h1 style="font-size: 1.75rem; font-weight: 800; color: var(--navy-900);">Management Monitoring, Reports &amp; Analytics</h1>
+          <p style="font-size: 0.88rem; color: var(--slate-600);">Live operational KPIs, 6-stage volume distribution, omnichannel engagement, and coordinator throughput.</p>
+        </div>
+
+        <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+          <button onclick="exportExecutiveCSV()" class="btn btn-teal btn-sm">
+            &#128196; Export Executive CSV Report
+          </button>
+          <button onclick="window.print()" class="btn btn-navy btn-sm">
+            &#128424; Print / Save PDF Report
+          </button>
+        </div>
+      </div>
+
+      <!-- Live KPI Cards -->
+      <div class="kpi-grid" id="mgmt-kpis"></div>
+
+      <!-- Pure CSS/SVG/Canvas Charts Grid -->
+      <div class="charts-grid">
+        <!-- Chart 1: Shipment Volume by 6 Stages -->
+        <div class="card" style="padding: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.1rem;">
+            <div>
+              <h2 style="font-size: 1.05rem; font-weight: 800; color: var(--navy-900);">Shipment Volume by 6-Stage Lifecycle</h2>
+              <p style="font-size: 0.76rem; color: var(--slate-500);">Real-time distribution from Client Request to Delivered</p>
+            </div>
+            <span style="font-size: 0.72rem; font-weight: 700; color: var(--teal-600); background: var(--teal-50); padding: 0.2rem 0.6rem; border-radius: 999px;">Live State</span>
+          </div>
+          <div id="stage-bar-chart"></div>
+        </div>
+
+              <div class="service-icon">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15l4-8h10l4 8M3 15h18M3 15l2 4h14l2-4M9 7V4h6v3"/></svg>
+              </div>
+              <h3 style="font-size: 1.08rem; font-weight: 800; color: var(--navy-900); margin-bottom: 0.5rem;">Ocean Container Freight</h3>
+              <p style="font-size: 0.85rem; color: var(--slate-600); margin-bottom: 1.25rem;">
+                Full Container Load (FCL) and Less-than-Container Load (LCL) maritime routes across 150+ international ports.
+              </p>
+            </div>
